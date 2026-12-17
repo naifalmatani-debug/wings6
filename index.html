@@ -182,6 +182,24 @@ h2{font-size:22px;margin:0 0 6px;font-weight:800}
 .abgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.abgrid{grid-template-columns:1fr}}
 .abby{text-align:center;font-size:14.5px;background:#fffbea;border:1.5px dashed #f2c94c}
+.cert .ch{display:block!important;text-align:center!important;font-size:13px;line-height:1.7}
+.a4{position:fixed;left:0;top:0;z-index:-5;pointer-events:none;width:794px;height:1123px;padding:20px 24px;box-sizing:border-box;background:#fff;overflow:hidden}
+.a4 .cert{width:746px;margin:0 auto;padding:16px 22px 14px}
+.a4 .cert h1{font-size:30px!important;margin:6px 0 2px}
+.a4 .seal{display:block!important;top:70px;font-size:46px}
+.a4 .cert .nm{font-size:30px;margin:2px 0}
+.a4 .cert p{margin:4px 0!important;font-size:15px!important}
+.a4 .cmp{grid-template-columns:1fr auto 1fr!important;margin:8px 0;gap:8px}
+.a4 .cmp .side{padding:6px}.a4 .cmp .g{font-size:26px}
+.a4 .kpis{margin:4px 0}.a4 .kpi{padding:4px 12px}.a4 .kpi b{font-size:20px}
+.a4 .cert table{font-size:13px!important;margin:6px 0}.a4 .cert td,.a4 .cert th{padding:4px 6px!important}
+.a4 .bars{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:4px 0}
+.a4 .bars .legend{grid-column:1/-1}
+.a4 .br{font-size:11.5px;margin:2px 0;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em}
+.a4 .br .t{height:7px}
+.a4 .sig{margin-top:8px}
+.printimg{display:none}
+@media print{@page{size:A4;margin:0}body.printing>*{display:none!important}body.printing .printimg{display:block!important;width:210mm;height:297mm;object-fit:contain;margin:0}}
 </style>
 </head>
 <body>
@@ -582,7 +600,7 @@ function cert(){
   const tr = rows.map(r => `<tr><td style="text-align:right">${SK[r.k].emoji} ${esc(SK[r.k].short)}</td><td>${toAr(r.before)}٪</td><td><b>${toAr(r.after)}٪</b></td><td class="up">${sign(r.after - r.before)}</td><td>${r.best >= 4 ? '<span class="ok2">✅ تحقّق</span>' : '<span class="no2">⏳ قريب</span>'}</td></tr>`).join("");
   const bars = rows.map(r => `<div class="br"><span>${SK[r.k].emoji} ${esc(SK[r.k].short)}</span><div class="tk"><div class="t"><i style="width:${Math.max(r.before,2)}%;background:#b9c4cc"></i></div><div class="t"><i style="width:${Math.max(r.after,2)}%;background:${SK[r.k].color}"></i></div></div><span class="up">${sign(r.after - r.before)}</span></div>`).join("");
   $("#s-cert").innerHTML = `<div class="cert">
-    <div class="ch"><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة تعليم الرياض</div><div>مدرسة ربيعة الرأي الابتدائية<br>مدير المدرسة: علي بن ظافر آل حاسن<br>المعلم: نايف بن أحمد المعطاني</div></div>
+    <div class="ch">المملكة العربية السعودية<br>وزارة التعليم<br>إدارة تعليم الرياض<br>مدرسة ربيعة الرأي الابتدائية</div>
     ${PREVIEW ? '<div class="wm">معاينة</div>' : ""}<div class="seal">🪽</div>
     <h1>شهادة إتمام برنامج أجنحة التميّز</h1>
     <div style="font-size:17px;font-weight:700">لغتي الجميلة • الصف السادس • الوحدة الأولى «قدوات ومثل عليا»</div>
@@ -605,17 +623,39 @@ function cert(){
   <p class="note">${PREVIEW ? "👁️ معاينة للمعلم ببيانات تجريبية." : "مدرسة ربيعة الرأي الابتدائية"}</p>`;
   confetti();
   $("#hm").onclick = home;
-  $("#pr").onclick = () => { try{ window.print(); }catch(e){} };
+  $("#pr").onclick = printCert;
   $("#sv").onclick = () => saveImage(code);
 }
-async function saveImage(code){
-  const btn = $("#sv"), el = document.querySelector(".cert");
-  btn.disabled = true; btn.textContent = "⏳ جارٍ تجهيز الصورة...";
+async function makeA4(){
+  const el = document.querySelector(".cert");
+  const page = document.createElement("div"); page.className = "a4";
+  const clone = el.cloneNode(true); page.appendChild(clone); document.body.appendChild(page);
+  const room = 1123 - 40, h = clone.scrollHeight;
+  if (h > room){ clone.style.transform = "scale(" + (room / h) + ")"; clone.style.transformOrigin = "top center"; }
+  const opt = r => ({pixelRatio:r, backgroundColor:"#ffffff", width:794, height:1123});
   let url = null;
-  try{ url = await htmlToImage.toPng(el, {pixelRatio:2, backgroundColor:"#fffdf6"}); }
-  catch(e){ try{ url = await htmlToImage.toPng(el, {pixelRatio:1.5, backgroundColor:"#fffdf6"}); }catch(e2){} }
+  try{ url = await htmlToImage.toPng(page, opt(2)); }
+  catch(e){ try{ url = await htmlToImage.toPng(page, opt(1.5)); }catch(e2){} }
+  page.remove();
+  return url;
+}
+async function printCert(){
+  const btn = $("#pr"); btn.disabled = true; btn.textContent = "⏳ جارٍ التجهيز...";
+  const url = await makeA4();
+  btn.disabled = false; btn.textContent = "🖨️ طباعة";
+  if (!url){ try{ window.print(); }catch(e){} return; }
+  const img = document.createElement("img"); img.className = "printimg"; img.src = url; document.body.appendChild(img);
+  document.body.classList.add("printing");
+  const done = () => { img.remove(); document.body.classList.remove("printing"); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  img.onload = () => { try{ window.print(); }catch(e){} setTimeout(done, 60000); };
+}
+async function saveImage(code){
+  const btn = $("#sv");
+  btn.disabled = true; btn.textContent = "⏳ جارٍ تجهيز الصورة...";
+  const url = await makeA4();
   btn.disabled = false; btn.textContent = "💾 حفظ الشهادة كصورة";
-  const fname = "شهادة أجنحة التميز - " + ME.name + ".png";
+  const fname = "شهادة أجنحة التميز - " + ME.name + ".png"; /* A4 portrait */
   const m = document.createElement("div"); m.className = "modal";
   m.innerHTML = url
     ? `<div class="mbox"><h2>🖼️ صورة شهادتك جاهزة</h2>

@@ -166,6 +166,7 @@ h2{font-size:22px;margin:0 0 6px;font-weight:800}
 .verses .v{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center;border-bottom:1px dashed #cde8d6}
 @media(max-width:560px){.verses .v{grid-template-columns:1fr;gap:0}.verses{font-size:17px}}
 @media(max-width:560px){.seal{display:none}.cert h1{font-size:26px}}
+.actions{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;margin-top:16px}
 </style>
 </head>
 <body>
@@ -323,7 +324,7 @@ function preIntro(){
     <div class="sub">قبل أن تنطلق، نتعرّف مستواك باختبار قصير: <b>٣ أسئلة</b> في كل مهارة من المهارات العشر (٣٠ سؤالًا، نحو ١٠ دقائق).</div></div></div>
     <div class="card"><h2>📋 قبل أن تبدأ</h2><ul class="tips"><li>أجب بنفسك، فالاختبار يحدّد رحلتك الخاصة.</li><li>لا تظهر الإجابات الصحيحة الآن، ولا بأس إن أخطأت.</li><li>بعدها تترتب المحطات من المهارة التي تحتاجها أكثر.</li></ul>
     <div class="steps">${ALL.map(k => `<div class="step">${SK[k].emoji} ${esc(SK[k].short)}</div>`).join("")}</div>
-    <div style="text-align:center"><button class="btn" id="go">ابدأ الاختبار القبلي ⬅️</button> <button class="btn ghost" id="sw">تغيير الطالب</button></div></div>`;
+    <div class="actions"><button class="btn" id="go">ابدأ الاختبار القبلي ⬅️</button><button class="btn ghost" id="sw">👤 تغيير الطالب</button></div></div>`;
   $("#go").onclick = preTest; $("#sw").onclick = login;
 }
 function preTest(){

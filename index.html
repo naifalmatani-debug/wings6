@@ -167,6 +167,21 @@ h2{font-size:22px;margin:0 0 6px;font-weight:800}
 @media(max-width:560px){.verses .v{grid-template-columns:1fr;gap:0}.verses{font-size:17px}}
 @media(max-width:560px){.seal{display:none}.cert h1{font-size:26px}}
 .actions{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;margin-top:16px}
+.aboutbtn{position:absolute;top:12px;left:12px;z-index:2;font-family:inherit;font-weight:800;font-size:14px;color:#0b3d4c;background:#fff;border:0;border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.aboutbtn:hover{transform:translateY(-1px)}
+.hero{padding-top:50px}
+.mbox.about{text-align:right;max-width:720px}
+.abhead{background:linear-gradient(135deg,#0b3d4c,#2a9d8f);color:#fff;border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.abhead h2{color:#fff;margin:6px 0 2px}.abhead p{margin:0;color:#ffe08a;font-weight:800}
+.absec{background:#f6f9fb;border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.absec h3{margin:0 0 6px;color:#0b3d4c;font-size:18px}.absec p{margin:0;font-size:16px;line-height:1.8}
+.absec ol{margin:0;padding-right:22px}.absec li{margin:5px 0;font-size:15.5px;line-height:1.7}
+.absteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.abstep{background:#fff;border-radius:14px;padding:10px;text-align:center;border:2px solid #e3eef3}
+.abstep .ic{font-size:30px}.abstep b{display:block;margin:4px 0;color:#0b3d4c}.abstep span{font-size:14px;color:#5b6b78}
+.abgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.abgrid{grid-template-columns:1fr}}
+.abby{text-align:center;font-size:14.5px;background:#fffbea;border:1.5px dashed #f2c94c}
 </style>
 </head>
 <body>
@@ -261,9 +276,39 @@ function passageHTML(pk, open){
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function optOrder(n){ return n > 2 ? shuffle([...Array(n).keys()]) : (Math.random() < .5 ? [0,1] : [1,0]); }
 
+/* ---------- about the program ---------- */
+const ABOUT_BTN = `<button class="aboutbtn" type="button" aria-label="عن البرنامج">ℹ️ عن البرنامج</button>`;
+function about(){
+  const m = document.createElement("div"); m.className = "modal";
+  const goals = ["معالجة الفاقد التعليمي في مهارات الوحدة الأولى «قدوات ومثل عليا».",
+    "قياس مستوى الطالب قبل البرنامج وبعده، وإظهار مقدار تحسّنه بوضوح.",
+    "تقديم تدريب متدرّج يناسب مستوى كل طالب، يبدأ من المهارة التي يحتاجها أكثر.",
+    "تنمية مهارات القراءة والكتابة السليمة والإملاء وخط النسخ.",
+    "تعزيز التعلّم الذاتي، وثقة الطالب بنفسه، وحبّه للغته.",
+    "إشراك ولي الأمر في متابعة ابنه وتشجيعه."];
+  const steps = [["📋","اختبار قبلي","٣٠ سؤالًا قصيرًا يحدّد مستواك في كل مهارة."],
+    ["🗺️","رحلة مخصّصة","تترتّب المحطات من المهارة الأضعف، ويتحدّد مقدار تدريبك."],
+    ["⭐","تدريب واختبار بعدي","تذكّر، ثم تمارين بتصحيح فوري، ثم اختبار قصير."],
+    ["🏅","شهادة باسمك","تقارن مستواك قبل البرنامج وبعده، وتُرسل إلى المدرسة."]];
+  m.innerHTML = `<div class="mbox about">
+    <div class="abhead"><div class="brand">🪽 أجنحة التميّز</div><h2>عن البرنامج</h2><p>${TAG}</p></div>
+    <div class="absec"><h3>💡 فكرة البرنامج</h3><p>برنامج علاجي وإثرائي تفاعلي في مادة لغتي الجميلة، يبدأ باختبار قبلي يكشف مستوى الطالب، ثم يبني له رحلة خاصة به بين محطات المهارات، وينتهي بشهادة إتمام تقيس تحسّنه. يرافقه ملف مطبوع للتمارين الكتابية وخط النسخ.</p></div>
+    <div class="absec"><h3>🎯 أهداف البرنامج</h3><ol>${goals.map(g => `<li>${g}</li>`).join("")}</ol></div>
+    <div class="absec"><h3>👥 الفئة المستهدفة</h3><p>طلاب <b>الصف السادس الابتدائي</b>، وبخاصة من يحتاج إلى دعم في مهارات الوحدة الأولى، ويفيد منه كل طالب للمراجعة والإثراء قبل الاختبارات.</p></div>
+    <div class="absec"><h3>🧭 كيف يعمل؟</h3><div class="absteps">${steps.map((x,i) => `<div class="abstep"><div class="ic">${x[0]}</div><b>${toAr(i+1)}. ${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div></div>
+    <div class="absec"><h3>📚 المهارات العشر</h3><div class="steps">${ALL.map(k => `<div class="step">${SK[k].emoji} ${esc(SK[k].short)}</div>`).join("")}</div></div>
+    <div class="absec abgrid"><div><h3>⏱️ المدة</h3><p>أسبوعان تقريبًا، بجلسة يومية من ١٥ إلى ٢٠ دقيقة.</p></div><div><h3>🧩 المكوّنات</h3><p>صفحة تفاعلية + ملف تمارين مطبوع فيه مفتاح الإجابات.</p></div></div>
+    <div class="absec abby">إعداد: <b>المعلم نايف بن أحمد المعطاني</b> • مدرسة ربيعة الرأي الابتدائية<br>جوال المدرسة: <bdi dir="ltr">053 634 8350</bdi></div>
+    <div class="actions"><button class="btn" id="mc">فهمت، لننطلق 🚀</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#mc").onclick = () => m.remove();
+  m.onclick = e => { if (e.target === m) m.remove(); };
+}
+
 /* ---------- login ---------- */
 let owlTaps = 0, owlTimer = null;
 function bindOwl(){
+  document.querySelectorAll(".aboutbtn").forEach(b => b.onclick = about);
   const owl = document.querySelector(".screen.on .owl");
   if (owl) owl.onclick = () => { owlTaps++; clearTimeout(owlTimer); owlTimer = setTimeout(() => owlTaps = 0, 2500);
     if (owlTaps >= 5){ owlTaps = 0; startPreview(); } };
@@ -272,7 +317,7 @@ function login(){
   show("s-login");
   const list = profiles();
   const classes = [1,2,3,4,5,6,7,8].map(n => `<option value="${n}">${toAr(n)}</option>`).join("");
-  $("#s-login").innerHTML = `<div class="card hero">${OWL}<div style="position:relative;z-index:1;flex:1">
+  $("#s-login").innerHTML = `<div class="card hero">${ABOUT_BTN}${OWL}<div style="position:relative;z-index:1;flex:1">
       <div class="brand">🪽 أجنحة التميّز</div><div class="tagline">${TAG}</div>
       <h1>مرحبًا بك! 👋</h1><div class="sub">برنامج لتقوية مهارات الوحدة الأولى «قدوات ومثل عليا» في لغتي الجميلة • الصف السادس</div></div></div>
     ${list.length ? `<div class="card"><h2>👤 من أنت؟</h2><p class="muted">اختر اسمك لتكمل رحلتك من حيث توقفت:</p>
@@ -386,7 +431,7 @@ function avg(a){ return Math.round(a.reduce((x,y) => x+y, 0) / a.length); }
 function home(){
   show("s-home");
   const ach = achievement(), o = ORDER();
-  let h = `<div class="card hero">${OWL}<div style="position:relative;z-index:1;flex:1">
+  let h = `<div class="card hero">${ABOUT_BTN}${OWL}<div style="position:relative;z-index:1;flex:1">
     <div class="brand">🪽 أجنحة التميّز</div><div class="tagline">${TAG}</div>
     <h1>أهلًا يا ${esc(ME.name.split(" ")[0])}! 👋</h1><div class="sub">أكمل المحطات بالترتيب، واجمع ريشة في كل محطة لتحصل على شهادتك 🏅</div>
     <div class="stats"><span class="chip">${esc(ME.name)}</span><span class="chip">الفصل ${toAr(esc(ME.cls))}</span><span class="chip">الإنجاز: ${toAr(ach)}٪</span></div>

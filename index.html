@@ -289,7 +289,7 @@ function about(){
   const steps = [["📋","اختبار قبلي","٣٠ سؤالًا قصيرًا يحدّد مستواك في كل مهارة."],
     ["🗺️","رحلة مخصّصة","تترتّب المحطات من المهارة الأضعف، ويتحدّد مقدار تدريبك."],
     ["⭐","تدريب واختبار بعدي","تذكّر، ثم تمارين بتصحيح فوري، ثم اختبار قصير."],
-    ["🏅","شهادة باسمك","تقارن مستواك قبل البرنامج وبعده، وتُرسل إلى المدرسة."]];
+    ["🏅","شهادة باسمك","تقارن مستواك قبل البرنامج وبعده، ترسلها لمعلمك لتحصل على درجة الإنجاز."]];
   m.innerHTML = `<div class="mbox about">
     <div class="abhead"><div class="brand">🪽 أجنحة التميّز</div><h2>عن البرنامج</h2><p>${TAG}</p></div>
     <div class="absec"><h3>💡 فكرة البرنامج</h3><p>برنامج علاجي وإثرائي تفاعلي في مادة لغتي الجميلة، يبدأ باختبار قبلي يكشف مستوى الطالب، ثم يبني له رحلة خاصة به بين محطات المهارات، وينتهي بشهادة إتمام تقيس تحسّنه. يرافقه ملف مطبوع للتمارين الكتابية وخط النسخ.</p></div>
@@ -298,7 +298,7 @@ function about(){
     <div class="absec"><h3>🧭 كيف يعمل؟</h3><div class="absteps">${steps.map((x,i) => `<div class="abstep"><div class="ic">${x[0]}</div><b>${toAr(i+1)}. ${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div></div>
     <div class="absec"><h3>📚 المهارات العشر</h3><div class="steps">${ALL.map(k => `<div class="step">${SK[k].emoji} ${esc(SK[k].short)}</div>`).join("")}</div></div>
     <div class="absec abgrid"><div><h3>⏱️ المدة</h3><p>أسبوعان تقريبًا، بجلسة يومية من ١٥ إلى ٢٠ دقيقة.</p></div><div><h3>🧩 المكوّنات</h3><p>صفحة تفاعلية + ملف تمارين مطبوع فيه مفتاح الإجابات.</p></div></div>
-    <div class="absec abby">إعداد: <b>المعلم نايف بن أحمد المعطاني</b> • مدرسة ربيعة الرأي الابتدائية<br>جوال المدرسة: <bdi dir="ltr">053 634 8350</bdi></div>
+    <div class="absec abby">إعداد: <b>المعلم نايف بن أحمد المعطاني</b> • مدرسة ربيعة الرأي الابتدائية</div>
     <div class="actions"><button class="btn" id="mc">فهمت، لننطلق 🚀</button></div></div>`;
   document.body.appendChild(m);
   m.querySelector("#mc").onclick = () => m.remove();
@@ -601,12 +601,11 @@ function cert(){
     <div class="sig"><span>معلم المادة: نايف بن أحمد المعطاني</span><span>مدير المدرسة: علي بن ظافر آل حاسن</span></div>
   </div>
   <div class="actions"><button class="btn wa" id="sv">💾 حفظ الشهادة كصورة</button><button class="btn sun" id="pr">🖨️ طباعة</button><button class="btn ghost" id="hm">🗺️ الخريطة</button></div>
-  <div class="send"><div>📲 بعد حفظ الصورة، <b>أرسلها إلى معلمك على جوال المدرسة</b></div><div class="num" dir="ltr">053 634 8350</div><button class="btn ghost small" id="cp">📋 نسخ الرقم</button></div>
-  <p class="note">${PREVIEW ? "👁️ معاينة للمعلم ببيانات تجريبية." : "مدرسة ربيعة الرأي الابتدائية • جوال المدرسة: 053 634 8350"}</p>`;
+  <div class="send"><div style="font-size:18px">📲 احفظ صورة الشهادة، ثم <b>أرسلها إلى معلمك لتحصل على درجة الإنجاز</b> 🏅</div></div>
+  <p class="note">${PREVIEW ? "👁️ معاينة للمعلم ببيانات تجريبية." : "مدرسة ربيعة الرأي الابتدائية"}</p>`;
   confetti();
   $("#hm").onclick = home;
   $("#pr").onclick = () => { try{ window.print(); }catch(e){} };
-  $("#cp").onclick = async () => { try{ await navigator.clipboard.writeText("0536348350"); $("#cp").textContent = "✅ تم النسخ"; }catch(e){ $("#cp").textContent = "الرقم: 0536348350"; } };
   $("#sv").onclick = () => saveImage(code);
 }
 async function saveImage(code){
@@ -623,9 +622,9 @@ async function saveImage(code){
        <div class="actions" style="margin-top:4px"><a class="btn wa" id="dl" style="text-decoration:none">⬇️ تنزيل الصورة</a></div>
        <p class="how">إذا لم يعمل التنزيل:<br>📱 <b>في الجوال:</b> اضغط مطوّلًا على الصورة، ثم اختر «حفظ الصورة».<br>💻 <b>في الحاسب:</b> انقر على الصورة بالزر الأيمن، ثم «حفظ الصورة باسم».</p>
        <img alt="شهادة إتمام برنامج أجنحة التميّز" src="${url}">
-       <p class="how">📲 ثم أرسل الصورة إلى معلمك على <b>جوال المدرسة: <span dir="ltr">053 634 8350</span></b></p>
+       <p class="how" style="text-align:center">📲 ثم <b>أرسل الصورة إلى معلمك لتحصل على درجة الإنجاز</b> 🏅</p>
        <button class="btn" id="mc">تم ✔</button></div>`
-    : `<div class="mbox"><h2>تعذّر تجهيز الصورة</h2><p class="how">التقط صورة للشاشة للشهادة، ثم أرسلها إلى جوال المدرسة: <b dir="ltr">053 634 8350</b></p><button class="btn" id="mc">حسنًا</button></div>`;
+    : `<div class="mbox"><h2>تعذّر تجهيز الصورة</h2><p class="how">التقط صورة للشاشة للشهادة، ثم أرسلها إلى معلمك لتحصل على درجة الإنجاز.</p><button class="btn" id="mc">حسنًا</button></div>`;
   document.body.appendChild(m);
   const dl = m.querySelector("#dl"); if (dl){ dl.href = url; dl.download = fname; }
   m.querySelector("#mc").onclick = () => m.remove();
